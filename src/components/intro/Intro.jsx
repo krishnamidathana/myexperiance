@@ -53,7 +53,8 @@ const Intro = () => {
           <p className="about__text">
             I work across the stack, from React Native and Expo screens to
             Node.js APIs, MySQL and Convex, and I enjoy building apps that real
-            teams use every day.
+            teams use every day. I handle iOS and Android releases end to end:
+            App Store Connect, TestFlight, code signing and Play Console.
           </p>
           <motion.a
             href="#contact"

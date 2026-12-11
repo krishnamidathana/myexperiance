@@ -6,6 +6,9 @@ import {
   SiNodedotjs,
   SiExpress,
   SiMysql,
+  SiApple,
+  SiAppstore,
+  SiGoogleplay,
 } from "react-icons/si";
 import { TbBrandReactNative } from "react-icons/tb";
 import "./experience.css";
@@ -36,6 +39,9 @@ const rows = [
       { title: "JavaScript", src: JsIcon },
       { title: "Redux", src: ReduxIcon },
       { title: "Firebase", src: FirebaseIcon },
+      { title: "TestFlight", Icon: SiApple, color: "#ffffff" },
+      { title: "App Store Connect", Icon: SiAppstore, color: "#0d96f6" },
+      { title: "Play Console", Icon: SiGoogleplay, color: "#3ddc84" },
     ],
   },
   {
