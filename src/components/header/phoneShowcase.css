@@ -157,6 +157,26 @@
   white-space: nowrap;
 }
 
+/* Chips with a Play Store link */
+.phone__label--link {
+  text-decoration: none;
+  transition: background 0.25s ease, border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.phone__label--link:hover,
+.phone__label--link:focus-visible {
+  background: rgba(61, 220, 132, 0.12);
+  border-color: rgba(61, 220, 132, 0.5);
+  color: var(--color-white, #fff);
+  transform: translateY(-2px);
+}
+
+.phone__store {
+  font-size: 0.7rem;
+  opacity: 0.75;
+}
+
 .phone__dot {
   width: 0.45rem;
   height: 0.45rem;

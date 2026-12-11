@@ -1,5 +1,6 @@
 import React, { useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
+import { FaGooglePlay } from "react-icons/fa";
 import fireCrewScreen from "../../assets/hero-firecrew.jpg";
 import quickPackScreen from "../../assets/hero-quickpack.jpg";
 import wall2wallScreen from "../../assets/hero-wall2wall.jpg";
@@ -13,6 +14,7 @@ const phones = [
     alt: "Wall2Wall app welcome screen",
     label: "Wall2Wall",
     note: "Web app live",
+    // TODO: add the Play Store url here once the Wall2Wall app is released
     statusBar: "#9b8474",
     float: { y: [0, -12, 0] },
     duration: 6.5,
@@ -23,6 +25,7 @@ const phones = [
     alt: "QuickPack app home screen",
     label: "QuickPack",
     note: "Play Store",
+    url: "https://play.google.com/store/apps/details?id=com.iclquickpack.icl",
     statusBar: "#ffffff",
     float: { y: [0, -14, 0] },
     duration: 6,
@@ -33,6 +36,7 @@ const phones = [
     alt: "Fire Crew app home screen",
     label: "Fire Crew",
     note: "Play Store",
+    url: "https://play.google.com/store/apps/details?id=com.krishna1994.client",
     statusBar: "#003466",
     float: { y: [0, -18, 0] },
     duration: 5,
@@ -125,9 +129,25 @@ const PhoneShowcase = () => {
       ))}
       <ul className="showcase__caption">
         {[...phones].reverse().map((p) => (
-          <li key={p.key} className="phone__label">
-            <span className="phone__dot" aria-hidden="true" />
-            {p.label} · {p.note}
+          <li key={p.key}>
+            {p.url ? (
+              <a
+                className="phone__label phone__label--link"
+                href={p.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${p.label} on Google Play (opens in a new tab)`}
+              >
+                <span className="phone__dot" aria-hidden="true" />
+                {p.label} · {p.note}
+                <FaGooglePlay className="phone__store" aria-hidden="true" />
+              </a>
+            ) : (
+              <span className="phone__label">
+                <span className="phone__dot" aria-hidden="true" />
+                {p.label} · {p.note}
+              </span>
+            )}
           </li>
         ))}
       </ul>
