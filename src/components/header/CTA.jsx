@@ -1,13 +1,13 @@
 import React from 'react';
 import { motion } from "framer-motion";
-import CV from "../../assets/Krishna_Mohan_Resume.pdf";
+import CV from "../../assets/Krishna_Mohan_React_Native_Developer_Resume.pdf";
 
 const CTA = () => {
   return (
     <div className="cta">
       <motion.a
         href={CV}
-        download="Krishna_Mohan_Resume.pdf"
+        download="Krishna_Mohan_React_Native_Developer_Resume.pdf"
         className="btn"
         initial={{ x: -500, opacity: 0 }}
         animate={{ x: 0, opacity: 1 }}
