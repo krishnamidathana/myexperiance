@@ -1,81 +1,98 @@
-
 .experience__container {
-    padding-top: 5rem;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        gap: 9rem;
+    padding-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2.2rem;
 }
 
-
-
-.experience__content {
+.experience__row {
+    width: 100%;
     display: flex;
-        gap: 5rem;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.experience__row-title {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--color-light);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+/* One line per row that scrolls forever. The edges fade out. */
+.experience__marquee {
+    width: 100%;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+/* The track holds the skills twice; moving it by half its width loops seamlessly. */
+.experience__track {
+    display: flex;
+    width: max-content;
+    animation: skills-scroll 35s linear infinite;
+}
+
+.experience__track--reverse {
+    animation-direction: reverse;
+}
+
+.experience__marquee:hover .experience__track {
+    animation-play-state: paused;
+}
+
+@keyframes skills-scroll {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
 }
 
 .experience__details {
     display: flex;
     align-items: center;
-        gap: .5rem;
+    gap: 0.6rem;
+    /* Spacing on each item (not flex gap) keeps both halves the same width */
+    margin-right: 3.5rem;
+    white-space: nowrap;
 }
-
 
 .experience__details-icon {
-    width: 50px;
-    height: 50px;
-    margin-top: 6px;
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+}
 
-  }
-
-
-  
-
-
-@media screen and (max-width: 1024px){
-    .experience__container {
-        grid-template-columns: 1fr;
-    }
-
-  
-
-    .experience__content p {
-        padding: 1rem;
+@media (prefers-reduced-motion: reduce) {
+    .experience__track {
+        animation: none;
     }
 }
-  
-@media screen and (max-width: 600px){
+
+@media screen and (max-width: 600px) {
     .experience__container {
-        gap: 1rem;
-    padding-top: 2rem ;
-    overflow-x: hidden;
-
-
-    }
-
-                                                                                                                                                                                                                                                              
-    .experience__container > div {
-        width: 100%;
-        padding: 1rem 2rem;
-    }
-
-
-    .experience__content {
-        display: grid;
-     grid-template-columns: 1fr 1fr;
-        gap: 3rem;
+        gap: 1.6rem;
     }
 
     .experience__details {
-        display: flex;
-        align-items: center;
-            gap: .5rem;
+        margin-right: 2rem;
     }
 
+    .experience__details h4 {
+        font-size: 0.9rem;
+    }
 
-.experience__details-icon {
-    width: 30px;
-    height: 30px;
-  }
+    .experience__details-icon {
+        width: 32px;
+        height: 32px;
+    }
+
+    .experience__track {
+        animation-duration: 28s;
+    }
 }

@@ -60,6 +60,24 @@
     color: var(--color-light);
 }
 
+.about__content p.about__text {
+    margin: 1.5rem 0 0;
+    font-size: 1.05rem;
+}
+
+.about__content p.about__text + .about__button {
+    margin-top: 2.2rem;
+}
+
+.about__card {
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.about__card-icon {
+    flex-shrink: 0;
+}
+
 @media screen and (max-width: 1024px){
     .about__container {
         grid-template-columns: 1fr;
@@ -93,6 +111,15 @@
 
     .about__content {
         text-align: center;
+    }
+
+    .about__card {
+        padding: 1rem;
+        justify-content: center;
+    }
+
+    .about__card-icon {
+        display: none;
     }
 
     .about__content p {

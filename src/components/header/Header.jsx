@@ -1,70 +1,77 @@
-import React, { useState, useEffect } from "react";
+import React from "react";
 import { motion } from "framer-motion"; // Import motion from Framer Motion
+import { FaApple, FaAndroid } from "react-icons/fa";
 import CTA from "./CTA";
 import "./header.css";
-import RocketBoy from "../../assets/rocketboy.png";
+import PhoneShowcase from "./PhoneShowcase";
+
+// Quick facts a recruiter should see on the first screen, shown as one line.
+const facts = [
+  { value: "3+", label: "years" },
+  { value: "7", label: "projects" },
+  { value: "2", label: "apps live on Play Store" },
+];
 
 const Header = () => {
-  const [showRocketBoy] = useState(true);
-  const [scrollY, setScrollY] = useState(0);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrollY(window.scrollY);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
   return (
     <header id="home">
       <div className="container header__container">
+        <motion.p
+          className="header__eyebrow"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+        >
+          Hi, I'm Krishna Mohan
+        </motion.p>
         <motion.h1
+          className="header__title"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.2 }}
+        >
+          <span>React Native</span> Developer
+        </motion.h1>
+
+        <motion.p
+          className="header__tagline"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 1 }}
+          transition={{ duration: 0.7, delay: 0.5 }}
         >
-          Hello,
-        </motion.h1>
-        <motion.h1
+          I build and ship apps for{" "}
+          <span className="header__platform header__platform--ios">
+            <FaApple aria-hidden="true" />
+            iOS
+          </span>
+          ,{" "}
+          <span className="header__platform header__platform--android">
+            <FaAndroid aria-hidden="true" />
+            Android
+          </span>{" "}
+          and the&nbsp;web.
+        </motion.p>
+
+        <motion.p
+          className="header__facts"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 0.5 }}
+          transition={{ duration: 0.7, delay: 0.7 }}
         >
-          I'm Krishna
-        </motion.h1>
-        <motion.h2
-          className="text-light typing-text"
-          initial={{ y: 200, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 1, delay: 1 }}
-        >
-          MERN Stack Developer
-        </motion.h2>
+          {facts.map((f, i) => (
+            <React.Fragment key={f.label}>
+              {i > 0 && <span className="header__facts-sep">·</span>}
+              <span className="header__fact">
+                <strong>{f.value}</strong> {f.label}
+              </span>
+            </React.Fragment>
+          ))}
+        </motion.p>
 
         <CTA />
       </div>
 
-      {/* Show RocketBoy until 3D model loads */}
-      {showRocketBoy && (
-        <motion.img
-          src={RocketBoy}
-          alt="RocketBoy"
-          style={{
-            // Apply transform to move the RocketBoy image to the right based on the scroll position
-            x: scrollY, // Animate the x position
-            height: window.innerWidth >= 600 ? "600px" : "300px",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center", // Center horizontally
-          }}
-          animate={{
-            y: [20, -40, 20],
-            rotate: [0, 0, 0],
-            transition: { repeat: Infinity, duration: 5 },
-          }}
-        />
-      )}
+      <PhoneShowcase />
     </header>
   );
 };

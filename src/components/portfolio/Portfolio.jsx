@@ -13,6 +13,8 @@ import bmicalc from "../../assets/bmicalc.png";
 import classyweather from "../../assets/classyweather.png";
 import faraway from "../../assets/faraway.png";
 import fireCrewApp from "../../assets/fireCrewApp.jpeg";
+import wall2wall from "../../assets/wall2wall.jpg";
+import quickpack from "../../assets/quickpack.jpg";
 import movieguide from "../../assets/movieguide.png";
 import tempconvertor from "../../assets/tempconvertor.png";
 import crossgrid from "../../assets/crossgrid.png";
@@ -38,25 +40,118 @@ import calculater from "../../assets/calculater.png";
 import screenshotapp from "../../assets/screenshotapp.png";
 import flaslightapp from "../../assets/flaslightapp.png";
 
+import {
+  FaMotorcycle,
+  FaHospital,
+  FaCashRegister,
+  FaStore,
+  FaGithub,
+  FaGooglePlay,
+  FaLock,
+} from "react-icons/fa";
+import { FiExternalLink } from "react-icons/fi";
+
 import "./portfolio.css";
 
 const Portfolio = () => {
-  const [activeTab, setActiveTab] = useState("reactJs");
+  const [activeTab, setActiveTab] = useState("professional");
   const [projectsToShow, setProjectsToShow] = useState(6);
   const [allProjects, setAllProjects] = useState([]);
 
-  const reactNativeProjects = useMemo(
+  // Professional work (same content as the resume).
+  // Projects without a public link show "Private client project" instead of buttons.
+  const professionalProjects = useMemo(
     () => [
-      // ... (Your existing HTML projects)
       {
         id: 1,
-        title: "Fire Crew App (Full-stack)",
+        title: "Fire Crew – Fire Safety Management App",
+        company: "ChromaBlend Studios",
         img: fireCrewApp,
+        badge: "Live on Play Store",
+        metrics: "100+ downloads · 4.3★ rating",
         description:
-          "Implemented a payment gateway for subscriptions and real-time data synchronization. Enabled QR code generation for extinguisher management. Allowed team creation and collaboration. Developed PDF and Excel report generation features.",
-        technologies: "React Native | NodeJs,MongoDB,ExpressJs",
-        link: "https://www.firecrew.in/",
-        github: "https://indusapp.store/g4s0og5v",
+          "Fire safety management app with Razorpay subscriptions, push notifications, QR code scanning for extinguisher records, real-time team sync, and PDF and Excel reports.",
+        technologies: "React Native | Node.js | MongoDB | Firebase",
+        links: [
+          {
+            label: "Play Store",
+            url: "https://play.google.com/store/apps/details?id=com.krishna1994.client",
+            primary: true,
+          },
+        ],
+      },
+      {
+        id: 2,
+        title: "Wall2Wall – Interior Design Management App",
+        company: "ChromaBlend Studios",
+        img: wall2wall,
+        badge: "Web app live",
+        metrics: "Mobile app coming soon",
+        description:
+          "Role-based app for an interior design firm covering leads, design, quotations with client approval, payments, a financial ledger, production and site work. Runs on Android, iOS and web.",
+        technologies: "React Native | Expo | TypeScript | Convex",
+        links: [
+          {
+            label: "Web App",
+            url: "https://wall2wall-web.pages.dev/welcome",
+            primary: true,
+          },
+        ],
+      },
+      {
+        id: 3,
+        title: "QuickPack – E-commerce Platform",
+        company: "OneX9 Software",
+        img: quickpack,
+        badge: "Live on Play Store",
+        description:
+          "E-commerce platform on web and mobile with sales orders and Cashfree refunds, SMS OTP login, branch-level access control, Amazon SP-API orders and courier shipment booking.",
+        technologies: "React | React Native | Node.js | MySQL",
+        links: [
+          { label: "Website", url: "https://iclquickpack.com" },
+          {
+            label: "Play Store",
+            url: "https://play.google.com/store/apps/details?id=com.iclquickpack.icl",
+            primary: true,
+          },
+        ],
+      },
+      {
+        id: 4,
+        title: "Kidillam – Hyperlocal Errand Delivery App",
+        company: "ChromaBlend Studios",
+        icon: FaMotorcycle,
+        description:
+          "Three-role app for customers, riders and store owners, with a fare engine with surge pricing, rider dispatch, real-time order tracking, an AI decision layer and a Next.js admin panel.",
+        technologies: "Expo | Next.js | Convex | TypeScript",
+      },
+      {
+        id: 5,
+        title: "Hospital Management System (HMS)",
+        tile: "HMS",
+        company: "OneX9 Software",
+        icon: FaHospital,
+        description:
+          "Integrated India's ABDM / ABHA health ID with consent and encrypted record sharing, Scan & Share QR registration, an EMR encounter screen with draft auto-save, and Playwright tests.",
+        technologies: "React | TypeScript | Node.js | MySQL",
+      },
+      {
+        id: 6,
+        title: "OneX9 POS ERP – Multi-branch Retail Billing",
+        company: "OneX9 Software",
+        icon: FaCashRegister,
+        description:
+          "Mobile POS with full web parity: billing, stock, transfers and GST reports, with Telugu language support, barcode and bill printing, and a hardened API.",
+        technologies: "React Native | Expo | Node.js | MySQL",
+      },
+      {
+        id: 7,
+        title: "Oblum – Retail ERP Mobile App",
+        company: "OneX9 Software",
+        icon: FaStore,
+        description:
+          "Retail ERP mobile app with POS, custom orders and repairs, GST tax invoices, GSTR-1 exports and role-based access, tested with Maestro flows.",
+        technologies: "React Native | Expo | Node.js | MySQL",
       },
     ],
     []
@@ -451,8 +546,8 @@ const Portfolio = () => {
     // Combine all project arrays based on the activeTab
     let combinedProjects = [];
     switch (activeTab) {
-      case "reactNative":
-        combinedProjects = reactNativeProjects;
+      case "professional":
+        combinedProjects = professionalProjects;
         break;
       case "reactJs":
         combinedProjects = reactJsProjects;
@@ -469,13 +564,16 @@ const Portfolio = () => {
 
     // Set all projects and initial projects to show
     setAllProjects(combinedProjects);
-    setProjectsToShow(6); // Initial number of projects to show
+    // Show every professional project; old projects load 6 at a time
+    setProjectsToShow(
+      activeTab === "professional" ? combinedProjects.length : 6
+    );
   }, [
     activeTab,
     htmlProjects,
     javascriptProjects,
     reactJsProjects,
-    reactNativeProjects,
+    professionalProjects,
   ]);
 
   const handleTabChange = (tab) => {
@@ -495,10 +593,10 @@ const Portfolio = () => {
       {/* Tab Navigation */}
       <div className="portfolio__tabs">
         <button
-          className={activeTab === "reactNative" ? "active" : ""}
-          onClick={() => handleTabChange("reactNative")}
+          className={activeTab === "professional" ? "active" : ""}
+          onClick={() => handleTabChange("professional")}
         >
-          React Native
+          Professional
         </button>
         <button
           className={activeTab === "reactJs" ? "active" : ""}
@@ -521,36 +619,92 @@ const Portfolio = () => {
       </div>
 
       <div className="container portfolio__container">
-        {allProjects.slice(0, projectsToShow).map((pro) => (
-          <article className="portfolio__item" key={pro.id}>
-            <div className="portfolio__item-image">
-              <img src={pro.img} alt={pro.title} />
-            </div>
-            <div className="portfolio__item-content">
-              <h3>{pro.title}</h3>
-              <p className="portfolio__item-description">{pro.description}</p>
-              <p>{pro.technologies}</p>
-            </div>
-            <div className="portfolio__item-cta">
-              <a
-                href={pro.github}
-                target="_blank"
-                className="btn"
-                rel="noreferrer"
-              >
-                {activeTab === "reactNative" ? "App Link" : "GitHub"}
-              </a>
-              <a
-                href={pro.link}
-                target="_blank"
-                className="btn btn-primary"
-                rel="noreferrer"
-              >
-                Visit Website
-              </a>
-            </div>
-          </article>
-        ))}
+        {allProjects.slice(0, projectsToShow).map((pro) => {
+          // Old projects have github/link fields; professional ones list their own links.
+          const links =
+            pro.links ||
+            (pro.company
+              ? []
+              : [
+                  { label: "Code", url: pro.github },
+                  { label: "Live Demo", url: pro.link, primary: true },
+                ]);
+          const isPrivate = pro.company && links.length === 0;
+          const Icon = pro.icon;
+          // "Fire Crew – Fire Safety Management App" -> name + subtitle
+          const [name, subtitle] = pro.title.split(" – ");
+          const tech = (pro.technologies || "")
+            .split(/[|,]/)
+            .map((t) => t.trim())
+            .filter(Boolean);
+          const linkIcon = (label) =>
+            label === "Play Store" ? (
+              <FaGooglePlay />
+            ) : label === "Code" ? (
+              <FaGithub />
+            ) : (
+              <FiExternalLink />
+            );
+          return (
+            <article className="project" key={pro.id}>
+              <div className="project__media">
+                {pro.img ? (
+                  <img src={pro.img} alt={name} loading="lazy" />
+                ) : (
+                  <div className="project__placeholder">
+                    {Icon && <Icon />}
+                    <span>{pro.tile || name}</span>
+                  </div>
+                )}
+                {pro.badge && (
+                  <span className="project__badge">
+                    <span className="project__badge-dot" />
+                    {pro.badge}
+                  </span>
+                )}
+              </div>
+
+              <div className="project__body">
+                {pro.company && (
+                  <p className="project__company">{pro.company}</p>
+                )}
+                <h3 className="project__title">{name}</h3>
+                {subtitle && <p className="project__subtitle">{subtitle}</p>}
+                {pro.metrics && (
+                  <p className="project__metrics">{pro.metrics}</p>
+                )}
+                <p className="project__description">{pro.description}</p>
+                <ul className="project__tech">
+                  {tech.map((t) => (
+                    <li key={t}>{t}</li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="project__footer">
+                {links.map((l) => (
+                  <a
+                    key={l.label}
+                    href={l.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className={`project__link${
+                      l.primary ? " project__link--primary" : ""
+                    }`}
+                  >
+                    {linkIcon(l.label)}
+                    {l.label}
+                  </a>
+                ))}
+                {isPrivate && (
+                  <span className="project__private">
+                    <FaLock /> Private client project
+                  </span>
+                )}
+              </div>
+            </article>
+          );
+        })}
 
         {projectsToShow < allProjects.length && (
           <div className="portfolio__load-more">

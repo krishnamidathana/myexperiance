@@ -31,7 +31,7 @@ const Contact = () => {
             />
             <h4>WhatsApp</h4>
             {/* <h5>+123456789</h5> */}
-            <a href="https://wa.me/9182190176">Message on WhatsApp</a>
+            <a href="https://wa.me/919182190176">Message on WhatsApp</a>
           </article>
           <article className="contact__option">
             <img

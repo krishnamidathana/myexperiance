@@ -1,4 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Roboto:wght@100;300;700;900&display=swap');
+/* Headings: Plus Jakarta Sans. Body text: Inter. */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
 
 * {
   margin: 0;
@@ -38,7 +39,7 @@ body {
   overflow-x: hidden;
 
    
-  font-family: 'Poppins', sans-serif;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   background: linear-gradient(to bottom, #000000, #1f1f38);
     /* Gradient galaxy background */
   color: var(--color-white);
@@ -58,7 +59,16 @@ h3,
 h4,
 h5,
 h6 {
-  font-weight: 500;
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* Buttons and nav use the heading font for a consistent look */
+.btn,
+button {
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  font-weight: 600;
 }
 
 h1 {

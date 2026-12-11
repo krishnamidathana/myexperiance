@@ -11,7 +11,7 @@ const Footer = () => {
   return (
     <footer>
       <a href="#home" className="footer__logo">
-        Krishna
+        Krishna Mohan
       </a>
       <ul className="permalinks">
         <li>
@@ -19,6 +19,9 @@ const Footer = () => {
         </li>
         <li>
           <a href="#about">About</a>
+        </li>
+        <li>
+          <a href="#work">Experience</a>
         </li>
         <li>
           <a href="#experience">Skills</a>
@@ -43,7 +46,7 @@ const Footer = () => {
         {/* <a href="https://angel.co/u/meri-gogichashvili" target="_blank" rel="noreferrer" ><FaAngellist /></a> */}
       </div>
       <div className="footer__copyright">
-        <small>&copy; ET {getYear()}. All rights reserved.</small>
+        <small>&copy; {getYear()} Krishna Mohan. All rights reserved.</small>
       </div>
     </footer>
   );

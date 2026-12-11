@@ -1,8 +1,16 @@
-import React, { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import React from "react";
+import {
+  SiExpo,
+  SiTypescript,
+  SiNextdotjs,
+  SiNodedotjs,
+  SiExpress,
+  SiMysql,
+} from "react-icons/si";
+import { TbBrandReactNative } from "react-icons/tb";
 import "./experience.css";
 
-// Import SVG icons
+// SVG icons that were already in the project
 import Html5Icon from "../../assets/html5.svg";
 import Css3Icon from "../../assets/css3.svg";
 import JsIcon from "../../assets/js.svg";
@@ -12,105 +20,101 @@ import TailwindIcon from "../../assets/tailwind.svg";
 import ScssIcon from "../../assets/sass.svg";
 import FirebaseIcon from "../../assets/firebase.svg";
 import GitIcon from "../../assets/git.svg";
-import ReduxIcon from "../../assets/redux.svg"; // Add import for Redux icon
-import MongodbIcon from "../../assets/mongodb.svg"; // Add import for MongoDB icon
-import PostmanIcon from "../../assets/postman.svg"; // Add import for Postman icon
+import ReduxIcon from "../../assets/redux.svg";
+import MongodbIcon from "../../assets/mongodb.svg";
+import PostmanIcon from "../../assets/postman.svg";
+
+// Each row slides in from alternating sides when it scrolls into view.
+// A skill uses either an SVG file (src) or a react-icons component (Icon + color).
+const rows = [
+  {
+    title: "Mobile",
+    skills: [
+      { title: "React Native", Icon: TbBrandReactNative, color: "#61dafb" },
+      { title: "Expo", Icon: SiExpo, color: "#ffffff" },
+      { title: "TypeScript", Icon: SiTypescript, color: "#3178c6" },
+      { title: "JavaScript", src: JsIcon },
+      { title: "Redux", src: ReduxIcon },
+      { title: "Firebase", src: FirebaseIcon },
+    ],
+  },
+  {
+    title: "Web",
+    skills: [
+      { title: "React.js", src: ReactIcon },
+      { title: "Next.js", Icon: SiNextdotjs, color: "#ffffff" },
+      { title: "Tailwind", src: TailwindIcon },
+      { title: "HTML", src: Html5Icon },
+      { title: "CSS", src: Css3Icon },
+      { title: "Sass", src: ScssIcon },
+      { title: "Bootstrap", src: BootstrapIcon },
+    ],
+  },
+  {
+    title: "Backend & Tools",
+    skills: [
+      { title: "Node.js", Icon: SiNodedotjs, color: "#5fa04e" },
+      { title: "Express", Icon: SiExpress, color: "#ffffff" },
+      { title: "MySQL", Icon: SiMysql, color: "#4479a1" },
+      { title: "MongoDB", src: MongodbIcon },
+      { title: "Git", src: GitIcon },
+      { title: "Postman", src: PostmanIcon },
+    ],
+  },
+];
+
+// Each row is one line that scrolls on its own: rows 1 and 3 move left, row 2 moves right.
+const SkillRow = ({ row, reverse }) => {
+  // One "set" is the skills repeated twice so it is wider than the screen;
+  // the track holds two sets so the loop has no gap.
+  const set = [...row.skills, ...row.skills];
+  const track = [...set, ...set];
+  return (
+    <div className="experience__row">
+      <h3 className="experience__row-title">{row.title}</h3>
+      <div className="experience__marquee">
+        <div
+          className={`experience__track${
+            reverse ? " experience__track--reverse" : ""
+          }`}
+        >
+          {track.map((skill, i) => (
+            <ArticleDetails
+              key={`${skill.title}-${i}`}
+              {...skill}
+              hidden={i >= row.skills.length}
+            />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
 
 const Experience = () => {
-  const [scrollProgress, setScrollProgress] = useState(0);
-  const [isMobileView, setIsMobileView] = useState(window.innerWidth <= 600);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const scrollTop = window.scrollY;
-      const documentHeight =
-        document.documentElement.scrollHeight - window.innerHeight;
-      const progress = (scrollTop / documentHeight) * 100;
-      setScrollProgress(progress);
-    };
-
-    const handleResize = () => {
-      setIsMobileView(window.innerWidth <= 600);
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    window.addEventListener("resize", handleResize);
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-      window.removeEventListener("resize", handleResize);
-    };
-  }, []);
-
   return (
     <section id="experience">
       <h2>Skills</h2>
       <div className="container experience__container">
-        <motion.div
-          className="experience__content"
-          initial={{ x: "130%" }}
-          animate={{
-            x: scrollProgress >= (isMobileView ? 23 : 30) ? "0%" : "130%",
-          }}
-          transition={{ type: "spring", stiffness: 600, damping: 20 }}
-        >
-          {/* Articles for first experience__content */}
-          <ArticleDetails
-            icon={JsIcon}
-            alt="JavaScript Icon"
-            title="JavaScript"
-          />
-          <ArticleDetails icon={ReactIcon} alt="React Icon" title="ReactJs" />
-          <ArticleDetails icon={ReduxIcon} alt="Redux Icon" title="Redux" />
-          <ArticleDetails icon={Html5Icon} alt="HTML5 Icon" title="HTML" />
-          <ArticleDetails icon={Css3Icon} alt="CSS3 Icon" title="CSS" />
-          <ArticleDetails
-            icon={BootstrapIcon}
-            alt="Bootstrap Icon"
-            title="Bootstrap"
-          />
-        </motion.div>
-
-        <motion.div
-          className="experience__content"
-          initial={{ x: "-130%" }}
-          animate={{
-            x: scrollProgress >= (isMobileView ? 26 : 35) ? "0%" : "-130%",
-          }}
-          transition={{ type: "spring", stiffness: 600, damping: 30 }}
-        >
-          {/* Articles for second experience__content */}
-          <ArticleDetails icon={ScssIcon} alt="SCSS Icon" title="Sass" />
-          <ArticleDetails
-            icon={TailwindIcon}
-            alt="Tailwind Icon"
-            title="Tailwind"
-          />
-          <ArticleDetails
-            icon={FirebaseIcon}
-            alt="Firebase Icon"
-            title="Firebase"
-          />
-          <ArticleDetails
-            icon={MongodbIcon}
-            alt="MongoDB Icon"
-            title="MongoDB"
-          />
-          <ArticleDetails
-            icon={PostmanIcon}
-            alt="Postman Icon"
-            title="Postman"
-          />
-          <ArticleDetails icon={GitIcon} alt="Git Icon" title="Git" />
-        </motion.div>
+        {rows.map((row, i) => (
+          <SkillRow key={row.title} row={row} reverse={i % 2 === 1} />
+        ))}
       </div>
     </section>
   );
 };
 
-const ArticleDetails = ({ icon, alt, title }) => (
-  <article className="experience__details">
-    <img src={icon} className="experience__details-icon" alt={alt} />
+const ArticleDetails = ({ src, Icon, color, title, hidden }) => (
+  <article className="experience__details" aria-hidden={hidden || undefined}>
+    {src ? (
+      <img src={src} className="experience__details-icon" alt={`${title} icon`} />
+    ) : (
+      <Icon
+        className="experience__details-icon"
+        color={color}
+        aria-label={`${title} icon`}
+      />
+    )}
     <h4>{title}</h4>
   </article>
 );
