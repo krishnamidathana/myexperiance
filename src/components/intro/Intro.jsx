@@ -1,6 +1,7 @@
 import React, { useEffect } from "react";
 import { VscFolderLibrary } from "react-icons/vsc";
 import { BiBriefcase } from "react-icons/bi";
+import { SiApple, SiAppstore, SiGoogleplay } from "react-icons/si";
 import "./intro.css";
 
 import { motion, useAnimation } from "framer-motion"; // Import motion and useAnimation
@@ -53,8 +54,22 @@ const Intro = () => {
           <p className="about__text">
             I work across the stack, from React Native and Expo screens to
             Node.js APIs, MySQL and Convex, and I enjoy building apps that real
-            teams use every day. I handle iOS and Android releases end to end:
-            App Store Connect, TestFlight, code signing and Play Console.
+            teams use every day. I handle iOS and Android releases end to end:{" "}
+            <span className="about__tool about__tool--appstore">
+              <SiAppstore aria-hidden="true" />
+              App Store Connect
+            </span>
+            ,{" "}
+            <span className="about__tool about__tool--testflight">
+              <SiApple aria-hidden="true" />
+              TestFlight
+            </span>
+            , code signing and{" "}
+            <span className="about__tool about__tool--play">
+              <SiGoogleplay aria-hidden="true" />
+              Play Console
+            </span>
+            .
           </p>
           <motion.a
             href="#contact"
