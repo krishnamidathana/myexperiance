@@ -13,8 +13,8 @@ const phones = [
     src: wall2wallScreen,
     alt: "Wall2Wall app welcome screen",
     label: "Wall2Wall",
-    note: "Web app live",
-    // TODO: add the Play Store url here once the Wall2Wall app is released
+    note: "Play Store",
+    url: "https://play.google.com/store/apps/details?id=in.co.wall2wallinteriors.app",
     statusBar: "#9b8474",
     float: { y: [0, -12, 0] },
     duration: 6.5,

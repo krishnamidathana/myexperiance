@@ -47,8 +47,8 @@ const Intro = () => {
           <p className="about__text">
             I'm a React Native developer with 3+ years of experience taking
             mobile and web apps from idea to release. At ChromaBlend Studios I
-            build products like Fire Crew (live on the Play Store), Wall2Wall
-            and Kidillam. Before that, at OneX9 Software, I worked on
+            build products like Fire Crew and Wall2Wall (both live on the Play
+            Store) and Kidillam. Before that, at OneX9 Software, I worked on
             healthcare, e-commerce and retail ERP apps.
           </p>
           <p className="about__text">
