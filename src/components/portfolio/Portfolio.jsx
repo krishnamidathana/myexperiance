@@ -85,7 +85,7 @@ const Portfolio = () => {
         title: "Wall2Wall – Interior Design Management App",
         company: "ChromaBlend Studios",
         img: wall2wall,
-        badge: "Live on Play Store",
+        badge: "Android & iOS live",
         description:
           "Role-based app for an interior design firm covering leads, design, quotations with client approval, payments, a financial ledger, production and site work. Runs on Android, iOS and web.",
         technologies: "React Native | Expo | TypeScript | Convex",
@@ -94,6 +94,10 @@ const Portfolio = () => {
             label: "Play Store",
             url: "https://play.google.com/store/apps/details?id=in.co.wall2wallinteriors.app",
             primary: true,
+          },
+          {
+            label: "App Store",
+            url: "https://apps.apple.com/in/app/wall2wall-companion/id6780735003",
           },
           {
             label: "Web App",
